@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<!--
+  Example 04 – Network Topology
+  ================================
+  A microservices network diagram with cloud, database, and service nodes.
+  Import into forge-flow via Toolbar → Export → Import JSON.
+-->
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Example 04 – Network Topology</title>
+    <style>
+        body {
+            font-family: monospace;
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 2rem;
+            line-height: 1.6;
+        }
+
+        h1 {
+            color: #f59e0b;
+        }
+
+        p {
+            color: #94a3b8;
+            margin-bottom: 1rem;
+        }
+
+        pre {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 1.5rem;
+            overflow: auto;
+            font-size: 12.5px;
+        }
+
+        .tip {
+            background: #2d1f00;
+            border-left: 3px solid #f59e0b;
+            padding: 0.8rem 1rem;
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
+            color: #fde68a;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Example 04 – Microservices Network</h1>
+    <p>Client → API Gateway → Services → Databases</p>
+    <div class="tip">💡 Toolbar → Export → Import JSON to load this diagram.</div>
+    <pre id="json"></pre>
+    <script>
+        const diagram = {
+            nodes: [
+                // Client
+                { id: "client", type: "default", position: { x: 60, y: 240 }, size: { width: 130, height: 56 }, data: { label: "Web Client", color: "#1e40af" }, ports: [{ id: "port-right", type: "source", position: "right" }], selected: false, locked: false, hidden: false, zIndex: 1, rotation: 0 },
+
+                // API Gateway
+                { id: "gw", type: "process", position: { x: 270, y: 230 }, size: { width: 160, height: 60 }, data: { label: "API Gateway", description: "Rate limit & auth", color: "#6d28d9" }, ports: [{ id: "port-left", type: "target", position: "left" }, { id: "port-right", type: "source", position: "right" }, { id: "port-bottom", type: "source", position: "bottom" }], selected: false, locked: false, hidden: false, zIndex: 1, rotation: 0 },
+
+                // Auth
+                { id: "auth", type: "process", position: { x: 270, y: 380 }, size: { width: 160, height: 56 }, data: { label: "Auth Service", color: "#b45309" }, ports: [{ id: "port-top", type: "target", position: "top" }, { id: "port-right", type: "source", position: "right" }], selected: false, locked: false, hidden: false, zIndex: 1, rotation: 0 },
+
+                // Services
+                { id: "svc1", type: "process", position: { x: 520, y: 120 }, size: { width: 150, height: 56 }, data: { label: "User Service", color: "#0e7490" }, ports: [{ id: "port-left", type: "target", position: "left" }, { id: "port-right", type: "source", position: "right" }], selected: false, locked: false, hidden: false, zIndex: 1, rotation: 0 },
+                { id: "svc2", type: "process", position: { x: 520, y: 210 }, size: { width: 150, height: 56 }, data: { label: "Order Service", color: "#0e7490" }, ports: [{ id: "port-left", type: "target", position: "left" }, { id: "port-right", type: "source", position: "right" }], selected: false, locked: false, hidden: false, zIndex: 1, rotation: 0 },
+                { id: "svc3", type: "process", position: { x: 520, y: 300 }, size: { width: 150, height: 56 }, data: { label: "Product Service", color: "#0e7490" }, ports: [{ id: "port-left", type: "target", position: "left" }, { id: "port-right", type: "source", position: "right" }], selected: false, locked: false, hidden: false, zIndex: 1, rotation: 0 },
+
+                // Message bus
+                { id: "mq", type: "cloud", position: { x: 520, y: 400 }, size: { width: 150, height: 70 }, data: { label: "Message Queue", color: "#92400e" }, ports: [{ id: "port-left", type: "target", position: "left" }, { id: "port-right", type: "source", position: "right" }, { id: "port-top", type: "both", position: "top" }], selected: false, locked: false, hidden: false, zIndex: 1, rotation: 0 },
+
+                // DBs
+                { id: "db1", type: "database", position: { x: 760, y: 100 }, size: { width: 140, height: 76 }, data: { label: "Users DB", color: "#1d4ed8" }, ports: [{ id: "port-left", type: "target", position: "left" }], selected: false, locked: false, hidden: false, zIndex: 1, rotation: 0 },
+                { id: "db2", type: "database", position: { x: 760, y: 200 }, size: { width: 140, height: 76 }, data: { label: "Orders DB", color: "#1d4ed8" }, ports: [{ id: "port-left", type: "target", position: "left" }], selected: false, locked: false, hidden: false, zIndex: 1, rotation: 0 },
+                { id: "db3", type: "database", position: { x: 760, y: 300 }, size: { width: 140, height: 76 }, data: { label: "Product DB", color: "#1d4ed8" }, ports: [{ id: "port-left", type: "target", position: "left" }], selected: false, locked: false, hidden: false, zIndex: 1, rotation: 0 },
+                { id: "cache", type: "database", position: { x: 760, y: 400 }, size: { width: 140, height: 76 }, data: { label: "Redis Cache", color: "#b91c1c" }, ports: [{ id: "port-left", type: "target", position: "left" }], selected: false, locked: false, hidden: false, zIndex: 1, rotation: 0 },
+
+                // Note
+                { id: "n1", type: "note", position: { x: 60, y: 440 }, size: { width: 180, height: 68 }, data: { label: "All traffic encrypted via TLS 1.3" }, ports: [], selected: false, locked: false, hidden: false, zIndex: 1, rotation: 0 }
+            ],
+            edges: [
+                { id: "e1", source: "client", sourcePort: "port-right", target: "gw", targetPort: "port-left", data: { label: "HTTPS" }, routing: "bezier", markerStart: "none", markerEnd: "arrowclosed", selected: false, hidden: false, zIndex: 0 },
+                { id: "e2", source: "gw", sourcePort: "port-bottom", target: "auth", targetPort: "port-top", data: { label: "verify" }, routing: "orthogonal", markerStart: "none", markerEnd: "arrowclosed", selected: false, hidden: false, zIndex: 0 },
+                { id: "e3", source: "gw", sourcePort: "port-right", target: "svc1", targetPort: "port-left", data: { animated: true }, routing: "bezier", markerStart: "none", markerEnd: "arrowclosed", selected: false, hidden: false, zIndex: 0 },
+                { id: "e4", source: "gw", sourcePort: "port-right", target: "svc2", targetPort: "port-left", data: { animated: true }, routing: "bezier", markerStart: "none", markerEnd: "arrowclosed", selected: false, hidden: false, zIndex: 0 },
+                { id: "e5", source: "gw", sourcePort: "port-right", target: "svc3", targetPort: "port-left", data: { animated: true }, routing: "bezier", markerStart: "none", markerEnd: "arrowclosed", selected: false, hidden: false, zIndex: 0 },
+                { id: "e6", source: "svc1", sourcePort: "port-right", target: "db1", targetPort: "port-left", data: {}, routing: "straight", markerStart: "none", markerEnd: "arrowclosed", selected: false, hidden: false, zIndex: 0 },
+                { id: "e7", source: "svc2", sourcePort: "port-right", target: "db2", targetPort: "port-left", data: {}, routing: "straight", markerStart: "none", markerEnd: "arrowclosed", selected: false, hidden: false, zIndex: 0 },
+                { id: "e8", source: "svc3", sourcePort: "port-right", target: "db3", targetPort: "port-left", data: {}, routing: "straight", markerStart: "none", markerEnd: "arrowclosed", selected: false, hidden: false, zIndex: 0 },
+                { id: "e9", source: "svc2", sourcePort: "port-right", target: "mq", targetPort: "port-top", data: { label: "events" }, routing: "bezier", markerStart: "none", markerEnd: "arrowclosed", selected: false, hidden: false, zIndex: 0 },
+                { id: "e10", source: "mq", sourcePort: "port-right", target: "cache", targetPort: "port-left", data: { label: "invalidate", animated: true }, routing: "bezier", markerStart: "none", markerEnd: "arrowclosed", selected: false, hidden: false, zIndex: 0 }
+            ],
+            groups: [],
+            viewport: { x: 40, y: 40, zoom: 0.9 }
+        };
+        document.getElementById('json').textContent = JSON.stringify(diagram, null, 2);
+    </script>
+</body>
+
+</html>

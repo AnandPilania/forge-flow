@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<!--
+  Example 01 – Basic Flow Diagram
+  ================================
+  This standalone HTML file shows the JSON schema for a simple flow diagram
+  that you can import into forge-flow using the "Import JSON" toolbar button.
+
+  Steps:
+  1. Run the app:  npm run dev
+  2. Open the toolbar → Export → "Import JSON"
+  3. Select this file (or copy-paste the JSON below)
+-->
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Example 01 – Basic Flow</title>
+    <style>
+        body {
+            font-family: monospace;
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 2rem;
+            line-height: 1.6;
+        }
+
+        h1 {
+            color: #818cf8;
+            margin-bottom: 0.5rem;
+        }
+
+        p {
+            color: #94a3b8;
+            margin-bottom: 1.5rem;
+        }
+
+        pre {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 1.5rem;
+            overflow: auto;
+            font-size: 13px;
+        }
+
+        .tip {
+            background: #1e3a5f;
+            border-left: 3px solid #38bdf8;
+            padding: 0.8rem 1rem;
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
+            color: #bae6fd;
+            font-size: 13px;
+        }
+
+        a {
+            color: #818cf8;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Example 01 – Basic Flow Diagram</h1>
+    <p>A simple Start → Process → Decision → End flow.</p>
+
+    <div class="tip">
+        💡 <strong>How to use:</strong> Copy the JSON below → open forge-flow →
+        Toolbar → Export button → <em>Import JSON</em> → paste.
+        <br>Or save this file and use the file picker.
+    </div>
+
+    <h2 style="color:#64748b;font-size:14px;margin-bottom:0.5rem;">DIAGRAM JSON</h2>
+    <pre id="json"></pre>
+
+    <script>
+        const diagram = {
+            nodes: [
+                {
+                    id: "n1", type: "input",
+                    position: { x: 80, y: 200 }, size: { width: 140, height: 52 },
+                    data: { label: "Start", color: "#22c55e" },
+                    ports: [
+                        { id: "port-right", type: "source", position: "right" }
+                    ],
+                    selected: false, locked: false, hidden: false, zIndex: 1, rotation: 0
+                },
+                {
+                    id: "n2", type: "process",
+                    position: { x: 300, y: 190 }, size: { width: 160, height: 60 },
+                    data: { label: "Validate Input", color: "#6366f1", description: "Check format & required fields" },
+                    ports: [
+                        { id: "port-left", type: "target", position: "left" },
+                        { id: "port-right", type: "source", position: "right" }
+                    ],
+                    selected: false, locked: false, hidden: false, zIndex: 1, rotation: 0
+                },
+                {
+                    id: "n3", type: "decision",
+                    position: { x: 540, y: 180 }, size: { width: 160, height: 80 },
+                    data: { label: "Valid?", color: "#f59e0b" },
+                    ports: [
+                        { id: "port-left", type: "target", position: "left" },
+                        { id: "port-right", type: "source", position: "right", label: "Yes" },
+                        { id: "port-bottom", type: "source", position: "bottom", label: "No" }
+                    ],
+                    selected: false, locked: false, hidden: false, zIndex: 1, rotation: 0
+                },
+                {
+                    id: "n4", type: "output",
+                    position: { x: 780, y: 194 }, size: { width: 140, height: 52 },
+                    data: { label: "Success ✓", color: "#22c55e" },
+                    ports: [
+                        { id: "port-left", type: "target", position: "left" }
+                    ],
+                    selected: false, locked: false, hidden: false, zIndex: 1, rotation: 0
+                },
+                {
+                    id: "n5", type: "output",
+                    position: { x: 540, y: 340 }, size: { width: 160, height: 52 },
+                    data: { label: "Error Handler", color: "#ef4444" },
+                    ports: [
+                        { id: "port-top", type: "target", position: "top" }
+                    ],
+                    selected: false, locked: false, hidden: false, zIndex: 1, rotation: 0
+                }
+            ],
+            edges: [
+                {
+                    id: "e1", source: "n1", sourcePort: "port-right",
+                    target: "n2", targetPort: "port-left",
+                    data: {}, routing: "bezier", markerStart: "none", markerEnd: "arrowclosed",
+                    selected: false, hidden: false, zIndex: 0
+                },
+                {
+                    id: "e2", source: "n2", sourcePort: "port-right",
+                    target: "n3", targetPort: "port-left",
+                    data: {}, routing: "bezier", markerStart: "none", markerEnd: "arrowclosed",
+                    selected: false, hidden: false, zIndex: 0
+                },
+                {
+                    id: "e3", source: "n3", sourcePort: "port-right",
+                    target: "n4", targetPort: "port-left",
+                    data: { label: "Yes", animated: true }, routing: "bezier",
+                    markerStart: "none", markerEnd: "arrowclosed",
+                    selected: false, hidden: false, zIndex: 0
+                },
+                {
+                    id: "e4", source: "n3", sourcePort: "port-bottom",
+                    target: "n5", targetPort: "port-top",
+                    data: { label: "No", color: "#ef4444" }, routing: "orthogonal",
+                    markerStart: "none", markerEnd: "arrowclosed",
+                    selected: false, hidden: false, zIndex: 0
+                }
+            ],
+            groups: [],
+            viewport: { x: 60, y: 80, zoom: 1.1 }
+        };
+
+        document.getElementById('json').textContent = JSON.stringify(diagram, null, 2);
+    </script>
+</body>
+
+</html>

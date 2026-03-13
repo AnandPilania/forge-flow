@@ -1,0 +1,86 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body,
+#root {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+/* Select dropdown options */
+select option {
+    background: #1e293b;
+    color: white;
+}
+
+/* ─── Port handles: hidden by default, shown on hover / connecting ─── */
+.port-handle {
+    opacity: 0;
+    transition: opacity 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Show all ports when node is hovered */
+.diagram-node:hover .port-handle {
+    opacity: 1;
+}
+
+/* Show all ports site-wide when a connection is being drawn */
+body.is-connecting .port-handle {
+    opacity: 1;
+}
+
+/* Port hover scale */
+.port-handle:hover {
+    transform: scale(1.7) !important;
+    box-shadow: 0 0 10px rgba(99, 102, 241, 0.7) !important;
+}
+
+/* Selected node glow ring */
+.diagram-node.selected>div:first-child {
+    animation: selectedPulse 2s ease-in-out infinite;
+}
+
+@keyframes selectedPulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.25), 0 8px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    50% {
+        box-shadow: 0 0 0 5px rgba(129, 140, 248, 0.15), 0 8px 32px rgba(0, 0, 0, 0.5);
+    }
+}
+
+/* Animated edge dash */
+@keyframes flowDash {
+    to {
+        stroke-dashoffset: -30;
+    }
+}

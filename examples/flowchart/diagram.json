@@ -1,0 +1,461 @@
+{
+    "_comment": "Classic flowchart example — user registration flow",
+    "nodes": [
+        {
+            "id": "n1",
+            "type": "input",
+            "position": {
+                "x": 320,
+                "y": 40
+            },
+            "size": {
+                "width": 160,
+                "height": 56
+            },
+            "data": {
+                "label": "User Visits Page",
+                "color": "#22c55e"
+            },
+            "ports": [
+                {
+                    "id": "port-right",
+                    "type": "source",
+                    "position": "right"
+                },
+                {
+                    "id": "port-bottom",
+                    "type": "source",
+                    "position": "bottom"
+                }
+            ],
+            "selected": false,
+            "locked": false,
+            "hidden": false,
+            "zIndex": 1,
+            "rotation": 0
+        },
+        {
+            "id": "n2",
+            "type": "process",
+            "position": {
+                "x": 320,
+                "y": 160
+            },
+            "size": {
+                "width": 160,
+                "height": 56
+            },
+            "data": {
+                "label": "Show Sign-Up Form",
+                "color": "#6366f1"
+            },
+            "ports": [
+                {
+                    "id": "port-left",
+                    "type": "target",
+                    "position": "left"
+                },
+                {
+                    "id": "port-top",
+                    "type": "target",
+                    "position": "top"
+                },
+                {
+                    "id": "port-right",
+                    "type": "source",
+                    "position": "right"
+                },
+                {
+                    "id": "port-bottom",
+                    "type": "source",
+                    "position": "bottom"
+                }
+            ],
+            "selected": false,
+            "locked": false,
+            "hidden": false,
+            "zIndex": 1,
+            "rotation": 0
+        },
+        {
+            "id": "n3",
+            "type": "process",
+            "position": {
+                "x": 320,
+                "y": 280
+            },
+            "size": {
+                "width": 160,
+                "height": 56
+            },
+            "data": {
+                "label": "Submit Credentials",
+                "color": "#6366f1"
+            },
+            "ports": [
+                {
+                    "id": "port-left",
+                    "type": "target",
+                    "position": "left"
+                },
+                {
+                    "id": "port-top",
+                    "type": "target",
+                    "position": "top"
+                },
+                {
+                    "id": "port-right",
+                    "type": "source",
+                    "position": "right"
+                },
+                {
+                    "id": "port-bottom",
+                    "type": "source",
+                    "position": "bottom"
+                }
+            ],
+            "selected": false,
+            "locked": false,
+            "hidden": false,
+            "zIndex": 1,
+            "rotation": 0
+        },
+        {
+            "id": "n4",
+            "type": "decision",
+            "position": {
+                "x": 300,
+                "y": 400
+            },
+            "size": {
+                "width": 200,
+                "height": 80
+            },
+            "data": {
+                "label": "Fields Valid?",
+                "color": "#f59e0b"
+            },
+            "ports": [
+                {
+                    "id": "port-top",
+                    "type": "target",
+                    "position": "top"
+                },
+                {
+                    "id": "port-right",
+                    "type": "source",
+                    "position": "right",
+                    "label": "Yes"
+                },
+                {
+                    "id": "port-bottom",
+                    "type": "source",
+                    "position": "bottom",
+                    "label": "No"
+                },
+                {
+                    "id": "port-left",
+                    "type": "source",
+                    "position": "left"
+                }
+            ],
+            "selected": false,
+            "locked": false,
+            "hidden": false,
+            "zIndex": 1,
+            "rotation": 0
+        },
+        {
+            "id": "n5",
+            "type": "process",
+            "position": {
+                "x": 100,
+                "y": 540
+            },
+            "size": {
+                "width": 160,
+                "height": 56
+            },
+            "data": {
+                "label": "Show Errors",
+                "color": "#ef4444"
+            },
+            "ports": [
+                {
+                    "id": "port-top",
+                    "type": "target",
+                    "position": "top"
+                },
+                {
+                    "id": "port-right",
+                    "type": "source",
+                    "position": "right"
+                },
+                {
+                    "id": "port-bottom",
+                    "type": "source",
+                    "position": "bottom"
+                }
+            ],
+            "selected": false,
+            "locked": false,
+            "hidden": false,
+            "zIndex": 1,
+            "rotation": 0
+        },
+        {
+            "id": "n6",
+            "type": "process",
+            "position": {
+                "x": 560,
+                "y": 400
+            },
+            "size": {
+                "width": 160,
+                "height": 56
+            },
+            "data": {
+                "label": "Create Account",
+                "color": "#6366f1"
+            },
+            "ports": [
+                {
+                    "id": "port-left",
+                    "type": "target",
+                    "position": "left"
+                },
+                {
+                    "id": "port-right",
+                    "type": "source",
+                    "position": "right"
+                },
+                {
+                    "id": "port-bottom",
+                    "type": "source",
+                    "position": "bottom"
+                }
+            ],
+            "selected": false,
+            "locked": false,
+            "hidden": false,
+            "zIndex": 1,
+            "rotation": 0
+        },
+        {
+            "id": "n7",
+            "type": "process",
+            "position": {
+                "x": 560,
+                "y": 520
+            },
+            "size": {
+                "width": 160,
+                "height": 56
+            },
+            "data": {
+                "label": "Send Welcome Email",
+                "color": "#0ea5e9"
+            },
+            "ports": [
+                {
+                    "id": "port-top",
+                    "type": "target",
+                    "position": "top"
+                },
+                {
+                    "id": "port-bottom",
+                    "type": "source",
+                    "position": "bottom"
+                }
+            ],
+            "selected": false,
+            "locked": false,
+            "hidden": false,
+            "zIndex": 1,
+            "rotation": 0
+        },
+        {
+            "id": "n8",
+            "type": "output",
+            "position": {
+                "x": 560,
+                "y": 640
+            },
+            "size": {
+                "width": 160,
+                "height": 56
+            },
+            "data": {
+                "label": "Redirect to Dashboard",
+                "color": "#ef4444"
+            },
+            "ports": [
+                {
+                    "id": "port-top",
+                    "type": "target",
+                    "position": "top"
+                },
+                {
+                    "id": "port-left",
+                    "type": "target",
+                    "position": "left"
+                }
+            ],
+            "selected": false,
+            "locked": false,
+            "hidden": false,
+            "zIndex": 1,
+            "rotation": 0
+        },
+        {
+            "id": "n9",
+            "type": "note",
+            "position": {
+                "x": 80,
+                "y": 390
+            },
+            "size": {
+                "width": 160,
+                "height": 64
+            },
+            "data": {
+                "label": "Validate email format, password strength, username uniqueness"
+            },
+            "ports": [],
+            "selected": false,
+            "locked": true,
+            "hidden": false,
+            "zIndex": 1,
+            "rotation": 0
+        }
+    ],
+    "edges": [
+        {
+            "id": "e1",
+            "source": "n1",
+            "sourcePort": "port-bottom",
+            "target": "n2",
+            "targetPort": "port-top",
+            "routing": "bezier",
+            "markerStart": "none",
+            "markerEnd": "arrowclosed",
+            "data": {},
+            "selected": false,
+            "hidden": false,
+            "zIndex": 0
+        },
+        {
+            "id": "e2",
+            "source": "n2",
+            "sourcePort": "port-bottom",
+            "target": "n3",
+            "targetPort": "port-top",
+            "routing": "bezier",
+            "markerStart": "none",
+            "markerEnd": "arrowclosed",
+            "data": {},
+            "selected": false,
+            "hidden": false,
+            "zIndex": 0
+        },
+        {
+            "id": "e3",
+            "source": "n3",
+            "sourcePort": "port-bottom",
+            "target": "n4",
+            "targetPort": "port-top",
+            "routing": "bezier",
+            "markerStart": "none",
+            "markerEnd": "arrowclosed",
+            "data": {},
+            "selected": false,
+            "hidden": false,
+            "zIndex": 0
+        },
+        {
+            "id": "e4",
+            "source": "n4",
+            "sourcePort": "port-bottom",
+            "target": "n5",
+            "targetPort": "port-top",
+            "routing": "orthogonal",
+            "markerStart": "none",
+            "markerEnd": "arrowclosed",
+            "data": {
+                "label": "No"
+            },
+            "selected": false,
+            "hidden": false,
+            "zIndex": 0
+        },
+        {
+            "id": "e5",
+            "source": "n5",
+            "sourcePort": "port-right",
+            "target": "n2",
+            "targetPort": "port-left",
+            "routing": "smoothstep",
+            "markerStart": "none",
+            "markerEnd": "arrowclosed",
+            "data": {
+                "label": "retry"
+            },
+            "selected": false,
+            "hidden": false,
+            "zIndex": 0
+        },
+        {
+            "id": "e6",
+            "source": "n4",
+            "sourcePort": "port-right",
+            "target": "n6",
+            "targetPort": "port-left",
+            "routing": "bezier",
+            "markerStart": "none",
+            "markerEnd": "arrowclosed",
+            "data": {
+                "label": "Yes",
+                "animated": true
+            },
+            "selected": false,
+            "hidden": false,
+            "zIndex": 0
+        },
+        {
+            "id": "e7",
+            "source": "n6",
+            "sourcePort": "port-bottom",
+            "target": "n7",
+            "targetPort": "port-top",
+            "routing": "straight",
+            "markerStart": "none",
+            "markerEnd": "arrowclosed",
+            "data": {
+                "animated": true
+            },
+            "selected": false,
+            "hidden": false,
+            "zIndex": 0
+        },
+        {
+            "id": "e8",
+            "source": "n7",
+            "sourcePort": "port-bottom",
+            "target": "n8",
+            "targetPort": "port-top",
+            "routing": "straight",
+            "markerStart": "none",
+            "markerEnd": "arrowclosed",
+            "data": {},
+            "selected": false,
+            "hidden": false,
+            "zIndex": 0
+        }
+    ],
+    "groups": [],
+    "viewport": {
+        "x": 60,
+        "y": 20,
+        "zoom": 0.9
+    }
+}

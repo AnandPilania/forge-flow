@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<!--
+  Example 02 – Data Pipeline (ETL)
+  ==================================
+  An Extract → Transform → Load pipeline featuring database and cloud nodes.
+  Import this JSON into forge-flow via Toolbar → Export → Import JSON.
+-->
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Example 02 – Data Pipeline</title>
+    <style>
+        body {
+            font-family: monospace;
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 2rem;
+            line-height: 1.6;
+        }
+
+        h1 {
+            color: #10b981;
+            margin-bottom: 0.5rem;
+        }
+
+        p {
+            color: #94a3b8;
+            margin-bottom: 1.5rem;
+        }
+
+        pre {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 1.5rem;
+            overflow: auto;
+            font-size: 13px;
+        }
+
+        .tip {
+            background: #1a3a2f;
+            border-left: 3px solid #10b981;
+            padding: 0.8rem 1rem;
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
+            color: #6ee7b7;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Example 02 – ETL Data Pipeline</h1>
+    <p>Cloud sources → Extract → Transform → Validate → Load → Data Warehouse</p>
+
+    <div class="tip">
+        💡 Import this JSON into forge-flow using the toolbar <strong>Export → Import JSON</strong> button.
+    </div>
+
+    <pre id="json"></pre>
+
+    <script>
+        const diagram = {
+            nodes: [
+                // Sources
+                { id: "s1", type: "cloud", position: { x: 60, y: 80 }, size: { width: 150, height: 70 }, data: { label: "REST API", color: "#0369a1" }, ports: [{ id: "port-right", type: "source", position: "right" }], selected: false, locked: false, hidden: false, zIndex: 1, rotation: 0 },
+                { id: "s2", type: "cloud", position: { x: 60, y: 200 }, size: { width: 150, height: 70 }, data: { label: "S3 Bucket", color: "#0369a1" }, ports: [{ id: "port-right", type: "source", position: "right" }], selected: false, locked: false, hidden: false, zIndex: 1, rotation: 0 },
+                { id: "s3", type: "cloud", position: { x: 60, y: 320 }, size: { width: 150, height: 70 }, data: { label: "Kafka Stream", color: "#0369a1" }, ports: [{ id: "port-right", type: "source", position: "right" }], selected: false, locked: false, hidden: false, zIndex: 1, rotation: 0 },
+
+                // Extract
+                { id: "e1", type: "process", position: { x: 290, y: 195 }, size: { width: 160, height: 60 }, data: { label: "Extract", description: "Ingest raw data", color: "#7c3aed" }, ports: [{ id: "port-left", type: "target", position: "left" }, { id: "port-right", type: "source", position: "right" }], selected: false, locked: false, hidden: false, zIndex: 1, rotation: 0 },
+
+                // Transform
+                { id: "t1", type: "process", position: { x: 530, y: 120 }, size: { width: 160, height: 60 }, data: { label: "Clean & Normalize", color: "#0891b2" }, ports: [{ id: "port-left", type: "target", position: "left" }, { id: "port-right", type: "source", position: "right" }], selected: false, locked: false, hidden: false, zIndex: 1, rotation: 0 },
+                { id: "t2", type: "process", position: { x: 530, y: 200 }, size: { width: 160, height: 60 }, data: { label: "Enrich", description: "Add computed fields", color: "#0891b2" }, ports: [{ id: "port-left", type: "target", position: "left" }, { id: "port-right", type: "source", position: "right" }], selected: false, locked: false, hidden: false, zIndex: 1, rotation: 0 },
+                { id: "t3", type: "process", position: { x: 530, y: 280 }, size: { width: 160, height: 60 }, data: { label: "Deduplicate", color: "#0891b2" }, ports: [{ id: "port-left", type: "target", position: "left" }, { id: "port-right", type: "source", position: "right" }], selected: false, locked: false, hidden: false, zIndex: 1, rotation: 0 },
+
+                // Validate
+                { id: "v1", type: "decision", position: { x: 770, y: 195 }, size: { width: 160, height: 80 }, data: { label: "Passes QA?", color: "#d97706" }, ports: [{ id: "port-left", type: "target", position: "left" }, { id: "port-right", type: "source", position: "right", label: "Yes" }, { id: "port-bottom", type: "source", position: "bottom", label: "No" }], selected: false, locked: false, hidden: false, zIndex: 1, rotation: 0 },
+
+                // Dead letter
+                { id: "dl", type: "database", position: { x: 770, y: 360 }, size: { width: 160, height: 80 }, data: { label: "Dead Letter Queue", color: "#9f1239" }, ports: [{ id: "port-top", type: "target", position: "top" }], selected: false, locked: false, hidden: false, zIndex: 1, rotation: 0 },
+
+                // Load
+                { id: "l1", type: "database", position: { x: 1010, y: 120 }, size: { width: 150, height: 80 }, data: { label: "Postgres DW", color: "#1d4ed8" }, ports: [{ id: "port-left", type: "target", position: "left" }], selected: false, locked: false, hidden: false, zIndex: 1, rotation: 0 },
+                { id: "l2", type: "database", position: { x: 1010, y: 220 }, size: { width: 150, height: 80 }, data: { label: "BigQuery", color: "#1d4ed8" }, ports: [{ id: "port-left", type: "target", position: "left" }], selected: false, locked: false, hidden: false, zIndex: 1, rotation: 0 },
+                { id: "l3", type: "database", position: { x: 1010, y: 320 }, size: { width: 150, height: 80 }, data: { label: "Redis Cache", color: "#1d4ed8" }, ports: [{ id: "port-left", type: "target", position: "left" }], selected: false, locked: false, hidden: false, zIndex: 1, rotation: 0 },
+
+                // Note
+                { id: "note1", type: "note", position: { x: 60, y: 440 }, size: { width: 200, height: 70 }, data: { label: "Sources refresh every 5 min" }, ports: [], selected: false, locked: false, hidden: false, zIndex: 1, rotation: 0 }
+            ],
+            edges: [
+                // Sources → Extract
+                { id: "se1", source: "s1", sourcePort: "port-right", target: "e1", targetPort: "port-left", data: {}, routing: "bezier", markerStart: "none", markerEnd: "arrowclosed", selected: false, hidden: false, zIndex: 0 },
+                { id: "se2", source: "s2", sourcePort: "port-right", target: "e1", targetPort: "port-left", data: {}, routing: "bezier", markerStart: "none", markerEnd: "arrowclosed", selected: false, hidden: false, zIndex: 0 },
+                { id: "se3", source: "s3", sourcePort: "port-right", target: "e1", targetPort: "port-left", data: {}, routing: "bezier", markerStart: "none", markerEnd: "arrowclosed", selected: false, hidden: false, zIndex: 0 },
+                // Extract → Transform
+                { id: "et1", source: "e1", sourcePort: "port-right", target: "t1", targetPort: "port-left", data: { animated: true }, routing: "bezier", markerStart: "none", markerEnd: "arrowclosed", selected: false, hidden: false, zIndex: 0 },
+                { id: "et2", source: "e1", sourcePort: "port-right", target: "t2", targetPort: "port-left", data: { animated: true }, routing: "bezier", markerStart: "none", markerEnd: "arrowclosed", selected: false, hidden: false, zIndex: 0 },
+                { id: "et3", source: "e1", sourcePort: "port-right", target: "t3", targetPort: "port-left", data: { animated: true }, routing: "bezier", markerStart: "none", markerEnd: "arrowclosed", selected: false, hidden: false, zIndex: 0 },
+                // Transform → Validate
+                { id: "tv1", source: "t1", sourcePort: "port-right", target: "v1", targetPort: "port-left", data: {}, routing: "bezier", markerStart: "none", markerEnd: "arrowclosed", selected: false, hidden: false, zIndex: 0 },
+                { id: "tv2", source: "t2", sourcePort: "port-right", target: "v1", targetPort: "port-left", data: {}, routing: "bezier", markerStart: "none", markerEnd: "arrowclosed", selected: false, hidden: false, zIndex: 0 },
+                { id: "tv3", source: "t3", sourcePort: "port-right", target: "v1", targetPort: "port-left", data: {}, routing: "bezier", markerStart: "none", markerEnd: "arrowclosed", selected: false, hidden: false, zIndex: 0 },
+                // Validate → Load
+                { id: "vl1", source: "v1", sourcePort: "port-right", target: "l1", targetPort: "port-left", data: { label: "Yes" }, routing: "bezier", markerStart: "none", markerEnd: "arrowclosed", selected: false, hidden: false, zIndex: 0 },
+                { id: "vl2", source: "v1", sourcePort: "port-right", target: "l2", targetPort: "port-left", data: {}, routing: "bezier", markerStart: "none", markerEnd: "arrowclosed", selected: false, hidden: false, zIndex: 0 },
+                { id: "vl3", source: "v1", sourcePort: "port-right", target: "l3", targetPort: "port-left", data: {}, routing: "bezier", markerStart: "none", markerEnd: "arrowclosed", selected: false, hidden: false, zIndex: 0 },
+                // Validate → Dead letter
+                { id: "vdl", source: "v1", sourcePort: "port-bottom", target: "dl", targetPort: "port-top", data: { label: "No", color: "#ef4444" }, routing: "orthogonal", markerStart: "none", markerEnd: "arrowclosed", selected: false, hidden: false, zIndex: 0 }
+            ],
+            groups: [],
+            viewport: { x: 30, y: 40, zoom: 0.85 }
+        };
+
+        document.getElementById('json').textContent = JSON.stringify(diagram, null, 2);
+    </script>
+</body>
+
+</html>
