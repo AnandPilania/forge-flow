@@ -1,4 +1,4 @@
-# ◈ forge-flow
+# ◈ glideline
 
 > A feature-rich, React + Vite diagramming library — built as a React counterpart to [ng-diagram](https://github.com/synergycodes/ng-diagram), with additional features.
 
@@ -12,31 +12,31 @@
 
 ## ✨ Features
 
-| Feature                                           | ng-diagram | forge-flow |
-| ------------------------------------------------- | :--------: | :--------: |
-| Draggable nodes                                   |     ✅      |     ✅      |
-| Port-based connections                            |     ✅      |     ✅      |
-| Bezier / Straight / Orthogonal / SmoothStep edges |     ✅      |     ✅      |
-| Custom node types                                 |     ✅      |     ✅      |
-| Selection box (marquee)                           |     ✅      |     ✅      |
-| Zoom & pan                                        |     ✅      |     ✅      |
-| Undo / Redo (50 levels)                           |     ✅      |     ✅      |
-| Copy / Paste / Cut                                |     ✅      |     ✅      |
-| Drag-and-drop palette                             |     ✅      |     ✅      |
-| Node groups                                       |     ✅      |     ✅      |
-| Minimap                                           |     ❌      |     ✅      |
-| Auto-layout (Grid / Dagre / Tree)                 |     ❌      |     ✅      |
-| Export to JSON                                    |     ❌      |     ✅      |
-| Export to SVG                                     |     ❌      |     ✅      |
-| Import from JSON                                  |     ❌      |     ✅      |
-| Animated edges                                    |     ❌      |     ✅      |
-| Per-edge marker styles (arrow, dot, diamond)      |     ❌      |     ✅      |
-| Node lock / hide                                  |     ❌      |     ✅      |
-| Inline node label editing (double-click)          |     ❌      |     ✅      |
-| Properties panel for nodes & edges                |     ❌      |     ✅      |
-| Keyboard shortcuts                                |  partial   |   ✅ Full   |
-| History panel                                     |     ❌      |     ✅      |
-| Theme toggle (dark / light)                       |     ❌      |     ✅      |
+| Feature                                           | ng-diagram | glideline |
+| ------------------------------------------------- | :--------: | :-------: |
+| Draggable nodes                                   |     ✅      |     ✅     |
+| Port-based connections                            |     ✅      |     ✅     |
+| Bezier / Straight / Orthogonal / SmoothStep edges |     ✅      |     ✅     |
+| Custom node types                                 |     ✅      |     ✅     |
+| Selection box (marquee)                           |     ✅      |     ✅     |
+| Zoom & pan                                        |     ✅      |     ✅     |
+| Undo / Redo (50 levels)                           |     ✅      |     ✅     |
+| Copy / Paste / Cut                                |     ✅      |     ✅     |
+| Drag-and-drop palette                             |     ✅      |     ✅     |
+| Node groups                                       |     ✅      |     ✅     |
+| Minimap                                           |     ❌      |     ✅     |
+| Auto-layout (Grid / Dagre / Tree)                 |     ❌      |     ✅     |
+| Export to JSON                                    |     ❌      |     ✅     |
+| Export to SVG                                     |     ❌      |     ✅     |
+| Import from JSON                                  |     ❌      |     ✅     |
+| Animated edges                                    |     ❌      |     ✅     |
+| Per-edge marker styles (arrow, dot, diamond)      |     ❌      |     ✅     |
+| Node lock / hide                                  |     ❌      |     ✅     |
+| Inline node label editing (double-click)          |     ❌      |     ✅     |
+| Properties panel for nodes & edges                |     ❌      |     ✅     |
+| Keyboard shortcuts                                |  partial   |  ✅ Full   |
+| History panel                                     |     ❌      |     ✅     |
+| Theme toggle (dark / light)                       |     ❌      |     ✅     |
 
 ---
 
@@ -50,7 +50,7 @@
 
 ```bash
 # 1. Clone / extract the project
-cd forge-flow
+cd glideline
 
 # 2. Install dependencies
 npm install
@@ -310,4 +310,4 @@ See the `examples/` folder for self-contained HTML demos:
 
 ## 📄 License
 
-MIT © forge-flow contributors
+MIT © glideline contributors
